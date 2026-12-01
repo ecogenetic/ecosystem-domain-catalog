@@ -6,6 +6,7 @@ from __future__ import annotations
 from typing import Any
 from urllib.parse import urlparse
 
+from agents.shared.egress import check_source_uri
 from agents.data_agent.store import DdlStore, DocumentStore, MemoryStore, MongoStore, PostgresStore
 
 _SOURCES: dict[str, dict[str, Any]] = {}
@@ -62,10 +63,12 @@ def connect(
             store = MemoryStore()
         return register(sid, store, {"kind": "memory", "uri": uri, "database": database})
     if resolved == "postgresql":
+        check_source_uri(uri)
         sid = source_id or database or _database_from_uri(uri) or "postgres"
         store = PostgresStore(uri, database)
         return register(sid, store, {"kind": "postgresql", "uri": uri, "database": database})
     if resolved == "mongodb":
+        check_source_uri(uri)
         sid = source_id or database or _database_from_uri(uri) or "mongodb"
         store = MongoStore(uri, database or _database_from_uri(uri) or "mydb")
         return register(sid, store, {"kind": "mongodb", "uri": uri, "database": database})

@@ -15,6 +15,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
+from agents.shared.redact import install_log_redaction, redact_payload, redact_text
+
 LOCAL_ORIGIN_REGEX = r"https?://(localhost|127\.0\.0\.1)(:\d+)?"
 PATH_PARAM_RE = re.compile(r"\{([^}]+)\}")
 
@@ -35,6 +37,63 @@ def add_cors(app: FastAPI) -> None:
 
 
 ToolFn = Callable[..., dict[str, Any]]
+
+# Public mode is off unless AGENTS_PUBLIC_MODE=1. When on, tools that reach
+# outside the catalog (connect to a database URI, read or query a connected source, write
+# artefacts, generate schemas or a CRUD agent package) are refused on every entry point:
+# REST routes, /v1/tools aliases, /mcp tools/call and /mcp/tools/call.
+DEFAULT_PUBLIC_BLOCKED_TOOLS = (
+    "connect_source",
+    "compile_physical_model",
+    "generate_ddl",
+    "generate_mongo_schema",
+    "materialize_source",
+    "generate_crud_agent",
+    # Per-source routes (/v1/sources/{id}/...).
+    "introspect_schema",
+    "sample_records",
+    "generate_source_ontology",
+    "validate_source_ontology",
+    "map_to_catalog",
+    "mapping_coverage",
+    "heal_mapping",
+    "set_mapping_override",
+    "compile_query_plan",
+    "execute_query_plan",
+    "assess_complexity",
+    "export_rerun_suite",
+    "query_mapped_data",
+)
+
+
+def public_mode() -> bool:
+    return os.environ.get("AGENTS_PUBLIC_MODE", "").strip().lower() in {"1", "true", "yes"}
+
+
+def public_blocked_tools() -> set[str]:
+    raw = os.environ.get("AGENTS_PUBLIC_BLOCKED_TOOLS", "")
+    if not raw.strip():
+        return set(DEFAULT_PUBLIC_BLOCKED_TOOLS)
+    return {name.strip() for name in raw.split(",") if name.strip()}
+
+
+def tool_blocked(name: str) -> bool:
+    return public_mode() and name in public_blocked_tools()
+
+
+class PublicModeBlocked(Exception):
+    def __init__(self, tool: str) -> None:
+        super().__init__(tool)
+        self.tool = tool
+
+
+def public_mode_error(tool: str) -> dict[str, Any]:
+    return {
+        "ok": False,
+        "error": "disabled_in_public_mode",
+        "tool": tool,
+        "message": "This feature is disabled on the public site. Run the workbench locally to use it.",
+    }
 
 
 class ToolSpec(BaseModel):
@@ -114,9 +173,14 @@ def coerce_value(value: Any, annotation: Any) -> Any:
 
 
 def build_app(title: str, version: str, tools: list[ToolSpec]) -> FastAPI:
+    install_log_redaction()
     app = FastAPI(title=title, version=version)
     add_cors(app)
     registry = {t.name: t for t in tools}
+
+    @app.exception_handler(PublicModeBlocked)
+    async def _public_mode_blocked(_request: Request, exc: PublicModeBlocked) -> JSONResponse:
+        return JSONResponse(public_mode_error(exc.tool), status_code=403)
     schemas = {t.name: input_schema(t.handler) for t in tools}
 
     @app.get("/v1/health")
@@ -128,11 +192,15 @@ def build_app(title: str, version: str, tools: list[ToolSpec]) -> FastAPI:
         return {
             "name": title,
             "version": version,
-            "tools": [t.name for t in tools],
+            "tools": [t.name for t in tools if not tool_blocked(t.name)],
+            "publicMode": public_mode(),
+            "disabledTools": sorted(t.name for t in tools if tool_blocked(t.name)),
         }
 
     def make_handler(spec: ToolSpec) -> Callable[..., Any]:
         def _call(payload: dict[str, Any]) -> dict[str, Any]:
+            if tool_blocked(spec.name):
+                raise PublicModeBlocked(spec.name)
             fn = spec.handler
             sig = inspect.signature(fn)
             try:
@@ -145,7 +213,7 @@ def build_app(title: str, version: str, tools: list[ToolSpec]) -> FastAPI:
                     kwargs[name] = coerce_value(payload[name], hints.get(name, param.annotation))
                 elif param.default is inspect.Parameter.empty and name not in {"self"}:
                     kwargs[name] = None
-            return fn(**kwargs) if kwargs or sig.parameters else fn()
+            return redact_payload(fn(**kwargs) if kwargs or sig.parameters else fn())
 
         return _call
 
@@ -210,6 +278,7 @@ def build_app(title: str, version: str, tools: list[ToolSpec]) -> FastAPI:
                 "inputSchema": schemas[t.name],
             }
             for t in tools
+            if not tool_blocked(t.name)
         ]
 
     @app.post("/mcp")
@@ -232,6 +301,15 @@ def build_app(title: str, version: str, tools: list[ToolSpec]) -> FastAPI:
             if spec is None:
                 return JSONResponse(
                     {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"Unknown tool {name}"}}
+                )
+            if tool_blocked(spec.name):
+                return JSONResponse(
+                    {
+                        "jsonrpc": "2.0",
+                        "id": req_id,
+                        "error": {"code": -32001, "message": public_mode_error(spec.name)["message"]},
+                    },
+                    status_code=403,
                 )
             data = make_handler(spec)(arguments)
             result = {
@@ -257,6 +335,11 @@ def build_app(title: str, version: str, tools: list[ToolSpec]) -> FastAPI:
         spec = registry.get(name)
         if spec is None:
             return {"isError": True, "content": [{"type": "text", "text": f"Unknown tool {name}"}]}
+        if tool_blocked(spec.name):
+            return JSONResponse(
+                {"isError": True, "content": [{"type": "text", "text": json.dumps(public_mode_error(spec.name))}]},
+                status_code=403,
+            )
         data = make_handler(spec)(arguments)
         return {
             "content": [{"type": "text", "text": json.dumps(data, default=str)}],
@@ -293,16 +376,19 @@ def stdio_loop(tools: list[ToolSpec]) -> None:
                         "inputSchema": input_schema(t.handler),
                     }
                     for t in tools
+                    if not tool_blocked(t.name)
                 ]
             }
         elif method == "tools/call":
             spec = registry.get(params.get("name"))
             if spec is None:
                 return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": "unknown tool"}}
+            if tool_blocked(spec.name):
+                return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32001, "message": public_mode_error(spec.name)["message"]}}
             fn = spec.handler
             sig = inspect.signature(fn)
             kwargs = {k: v for k, v in (params.get("arguments") or {}).items() if k in sig.parameters}
-            data = fn(**kwargs) if kwargs else fn()
+            data = redact_payload(fn(**kwargs) if kwargs else fn())
             result = {"content": [{"type": "text", "text": json.dumps(data, default=str)}]}
         else:
             if req_id is None:
@@ -321,5 +407,5 @@ def stdio_loop(tools: list[ToolSpec]) -> None:
                 sys.stdout.write(json.dumps(out) + "\n")
                 sys.stdout.flush()
         except Exception as exc:  # noqa: BLE001
-            sys.stdout.write(json.dumps({"jsonrpc": "2.0", "error": {"message": str(exc)}}) + "\n")
+            sys.stdout.write(json.dumps({"jsonrpc": "2.0", "error": {"message": redact_text(exc)}}) + "\n")
             sys.stdout.flush()
