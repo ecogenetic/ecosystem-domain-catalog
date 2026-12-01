@@ -2,6 +2,7 @@ import { Download, Loader2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { dataApi } from '../../adapters/dataApi';
+import { errorText } from '../../adapters/http';
 import type { PhysicalModel } from '../../contracts/data';
 import { useApp } from '../AppContext';
 import { Button } from '../common/Button';
@@ -131,8 +132,8 @@ export function CrudAgentPage() {
         fileName: `crud-agent-${res.target || genTarget}.zip`,
         model: res.model || null,
       });
-    } catch {
-      setError('CRUD agent build failed. Check domain selection or Turtle syntax.');
+    } catch (err) {
+      setError(errorText(err, 'CRUD agent build failed. Check domain selection or Turtle syntax.'));
     } finally {
       setBusy(false);
     }
