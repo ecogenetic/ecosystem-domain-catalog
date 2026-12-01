@@ -16,6 +16,7 @@ import { GraphCanvas } from '../common/GraphCanvas';
 import { SearchableSelect } from '../common/SearchableSelect';
 import { catalogDomainId, catalogIndustryId } from '../layout/nav';
 import { ConceptInspector } from './ConceptInspector';
+import { StartHerePanel } from './StartHerePanel';
 import { Button } from '../common/Button';
 
 export function CatalogHome({ mode }: { mode: 'overview' | 'workspace' }) {
@@ -250,6 +251,13 @@ export function CatalogHome({ mode }: { mode: 'overview' | 'workspace' }) {
           {composer}
           {error && <p className="error">{error}</p>}
         </div>
+        <StartHerePanel
+          onTryExample={(example) => {
+            setQuery(example);
+            navigate('/ontology/classes');
+            void runSearch(example);
+          }}
+        />
       </div>
     );
   }
