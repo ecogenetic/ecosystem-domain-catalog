@@ -31,6 +31,8 @@ unchanged; per-domain versions in `index.json` record the domain content changes
 - Session ontology support in the workbench (add and update your own Turtle in the browser tab) — `63adb7a`, 2026-10-31
 - Ontology validation modal and catalog validation tools, with an optional
   `ONTOLOGY_VALIDATION_SERVER` — `41ba369`, 2026-10-31
+- Deep ontology and SHACL check (`tools/validate-ontology.py`) run by `tools/validate-catalog.sh`,
+  and the validation service documented in `meta-data/validation-service.md` — `1ecff09`, 2026-11-14
 - Workbench ontology intelligence client (`agents/shared/workbench_client.py`) with
   `WORKBENCH_ONTOLOGY_SERVER` / `WORKBENCH_API_KEY` settings and tests — `eb72657`, 2026-10-31
 
