@@ -16,3 +16,30 @@ agents/frontend/node_modules
 agents/frontend/dist
 agents/data
 agents/**/__pycache__
+
+# Added 2026-12-01: keep credentials and local Docker state out of the build context
+# (prompted by a public image that shipped a local Docker Hub login in .docker/config.json).
+.docker/
+**/.docker
+**/.docker/config.json
+.token_seed
+**/.token_seed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+.ssh/
+.aws/
+.npmrc
+.pypirc
+*.log
+__pycache__/
+node_modules/
+**/node_modules/
+.venv/
+**/.venv/
+venv/
+.cursor/
+.DS_Store
