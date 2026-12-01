@@ -112,3 +112,22 @@ def test_validate_text_homonym(catalog_ready):
     result = validate_text(text="Account")
     statuses = {t["token"]: t["status"] for t in result["terms"]}
     assert statuses.get("account") in {"homonym", "matched"}
+
+
+def test_overlay_shapes_are_indexed(catalog_ready):
+    """SHACL inside overlay.ttl (e.g. cms banking RegulatedDocument) reaches the concept."""
+    row = catalog_ready.connect().execute(
+        "SELECT extra FROM docs WHERE iri=?",
+        ("https://ecosystemcode.com/ontology/cms/banking#RegulatedDocument",),
+    ).fetchone()
+    assert row is not None
+    shapes = json.loads(row["extra"] or "{}").get("shapes") or []
+    assert any(s.get("path") == "documentReference" and s.get("minCount") == 1 for s in shapes), shapes
+
+
+def test_base_shapes_survive_overlay_merge(catalog_ready):
+    row = catalog_ready.connect().execute(
+        "SELECT extra FROM docs WHERE iri=?", ("https://ecosystemcode.com/ontology/fin#Transaction",)
+    ).fetchone()
+    shapes = json.loads(row["extra"] or "{}").get("shapes") or []
+    assert any(s.get("path") == "transactionReference" for s in shapes), shapes
