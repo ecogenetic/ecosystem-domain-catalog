@@ -1,0 +1,48 @@
+# Generic structured-source mapping for CVM/BANKING
+# Replace the example legacy namespace with the source-system namespace.
+# One table per class, one column per datatype property, and one foreign-key
+# column per object property, named after the owning table.
+
+@prefix legacy: <https://example.com/legacy/cvm/banking#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+#################################################################
+# Class mappings
+#################################################################
+
+legacy:affordability_checks owl:equivalentClass <https://ecosystemcode.com/ontology/cvm/banking#AffordabilityCheck> .
+legacy:attrition_signals owl:equivalentClass <https://ecosystemcode.com/ontology/cvm/banking#AttritionSignal> .
+legacy:client_relationships owl:equivalentClass <https://ecosystemcode.com/ontology/cvm/banking#ClientRelationship> .
+legacy:pre_approved_offers owl:equivalentClass <https://ecosystemcode.com/ontology/cvm/banking#PreApprovedOffer> .
+legacy:product_holdings owl:equivalentClass <https://ecosystemcode.com/ontology/cvm/banking#ProductHolding> .
+
+#################################################################
+# Property mappings
+#################################################################
+
+legacy:affordability_check_outcome rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/banking#checkOutcome> .
+legacy:affordability_check_checked_at rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/banking#checkedAt> .
+legacy:product_holding_balance rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/banking#holdingBalance> .
+legacy:product_holding_type rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/banking#holdingType> .
+legacy:pre_approved_offer_pre_approved_limit rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/banking#preApprovedLimit> .
+legacy:pre_approved_offer_pre_approved_rate rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/banking#preApprovedRate> .
+legacy:client_relationship_primary_bank_flag rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/banking#primaryBankFlag> .
+legacy:client_relationship_value rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/banking#relationshipValue> .
+legacy:attrition_signal_severity rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/banking#signalSeverity> .
+
+#################################################################
+# Relationship mappings
+#################################################################
+
+legacy:client_relationship_aggregates_customer_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/banking#aggregatesCustomer> ;
+    rdfs:domain legacy:client_relationships .
+
+legacy:attrition_signal_detected_on_relationship_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/banking#detectedOnRelationship> ;
+    rdfs:domain legacy:attrition_signals ; rdfs:range legacy:client_relationships .
+
+legacy:product_holding_held_by_client_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/banking#heldByClient> ;
+    rdfs:domain legacy:product_holdings ; rdfs:range legacy:client_relationships .
+
+legacy:affordability_check_validates_pre_approved_offer_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/banking#validatesPreApprovedOffer> ;
+    rdfs:domain legacy:affordability_checks ; rdfs:range legacy:pre_approved_offers .

@@ -1,0 +1,79 @@
+# Generic structured-source mapping for FIN/BANKING
+# Replace the example legacy namespace with the source-system namespace.
+# One table per class, one column per datatype property, and one foreign-key
+# column per object property, named after the owning table.
+
+@prefix legacy: <https://example.com/legacy/fin/banking#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+#################################################################
+# Class mappings
+#################################################################
+
+legacy:aml_alerts owl:equivalentClass <https://ecosystemcode.com/ontology/fin/banking#AMLAlert> .
+legacy:account_holds owl:equivalentClass <https://ecosystemcode.com/ontology/fin/banking#AccountHold> .
+legacy:beneficiaries owl:equivalentClass <https://ecosystemcode.com/ontology/fin/banking#Beneficiary> .
+legacy:clearing_instructions owl:equivalentClass <https://ecosystemcode.com/ontology/fin/banking#ClearingInstruction> .
+legacy:deposit_accounts owl:equivalentClass <https://ecosystemcode.com/ontology/fin/banking#DepositAccount> .
+legacy:interest_accruals owl:equivalentClass <https://ecosystemcode.com/ontology/fin/banking#InterestAccrual> .
+legacy:payment_authorisations owl:equivalentClass <https://ecosystemcode.com/ontology/fin/banking#PaymentAuthorisation> .
+legacy:payment_orders owl:equivalentClass <https://ecosystemcode.com/ontology/fin/banking#PaymentOrder> .
+legacy:payment_rail_instructions owl:equivalentClass <https://ecosystemcode.com/ontology/fin/banking#PaymentRailInstruction> .
+legacy:payment_returns owl:equivalentClass <https://ecosystemcode.com/ontology/fin/banking#PaymentReturn> .
+legacy:settlement_records owl:equivalentClass <https://ecosystemcode.com/ontology/fin/banking#SettlementRecord> .
+legacy:wallet_ledger_entries owl:equivalentClass <https://ecosystemcode.com/ontology/fin/banking#WalletLedgerEntry> .
+
+#################################################################
+# Property mappings
+#################################################################
+
+legacy:aml_alert_a_ml_alert_name rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#aMLAlertName> .
+legacy:interest_accrual_amount rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#accrualAmount> .
+legacy:interest_accrual_date rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#accrualDate> .
+legacy:payment_authorisation_status rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#authorisationStatus> .
+legacy:beneficiary_reference rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#beneficiaryReference> .
+legacy:account_hold_amount rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#holdAmount> .
+legacy:account_hold_reference rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#holdReference> .
+legacy:account_hold_status rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#holdStatus> .
+legacy:payment_order_payment_amount rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#paymentAmount> .
+legacy:payment_order_reference rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#paymentOrderReference> .
+legacy:payment_rail_instruction_name rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#paymentRailInstructionName> .
+legacy:payment_order_payment_status rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#paymentStatus> .
+legacy:payment_return_reason rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#returnReason> .
+legacy:settlement_record_settlement_reference rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#settlementReference> .
+legacy:wallet_ledger_entry_name rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#walletLedgerEntryName> .
+
+#################################################################
+# Relationship mappings
+#################################################################
+
+legacy:interest_accrual_accrues_for_account_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#accruesForAccount> ;
+    rdfs:domain legacy:interest_accruals ; rdfs:range legacy:deposit_accounts .
+
+legacy:payment_authorisation_authorises_payment_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#authorisesPayment> ;
+    rdfs:domain legacy:payment_authorisations ; rdfs:range legacy:payment_orders .
+
+legacy:beneficiary_party_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#beneficiaryParty> ;
+    rdfs:domain legacy:beneficiaries .
+
+legacy:clearing_instruction_clears_payment_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#clearsPayment> ;
+    rdfs:domain legacy:clearing_instructions ; rdfs:range legacy:payment_orders .
+
+legacy:payment_order_debits_account_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#debitsAccount> ;
+    rdfs:domain legacy:payment_orders ; rdfs:range legacy:deposit_accounts .
+
+legacy:payment_order_pays_beneficiary_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#paysBeneficiary> ;
+    rdfs:domain legacy:payment_orders ; rdfs:range legacy:beneficiaries .
+
+legacy:payment_rail_instruction_related_to_wallet_ledger_entry_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#relatedToWalletLedgerEntry> ;
+    rdfs:domain legacy:payment_rail_instructions ; rdfs:range legacy:wallet_ledger_entries .
+
+legacy:account_hold_restricts_account_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#restrictsAccount> ;
+    rdfs:domain legacy:account_holds ; rdfs:range legacy:deposit_accounts .
+
+legacy:payment_return_reverses_payment_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#reversesPayment> ;
+    rdfs:domain legacy:payment_returns ; rdfs:range legacy:payment_orders .
+
+legacy:settlement_record_settles_payment_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin/banking#settlesPayment> ;
+    rdfs:domain legacy:settlement_records ; rdfs:range legacy:payment_orders .

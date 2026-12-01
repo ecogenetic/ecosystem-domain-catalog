@@ -1,0 +1,41 @@
+# Generic structured-source mapping for CRM/BANKING
+# Replace the example legacy namespace with the source-system namespace.
+# One table per class, one column per datatype property, and one foreign-key
+# column per object property, named after the owning table.
+
+@prefix legacy: <https://example.com/legacy/crm/banking#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+#################################################################
+# Class mappings
+#################################################################
+
+legacy:banking_relationships owl:equivalentClass <https://ecosystemcode.com/ontology/crm/banking#BankingRelationship> .
+legacy:client_parties owl:equivalentClass <https://ecosystemcode.com/ontology/crm/banking#ClientParty> .
+legacy:corporate_clients owl:equivalentClass <https://ecosystemcode.com/ontology/crm/banking#CorporateClient> .
+legacy:kyc_profiles owl:equivalentClass <https://ecosystemcode.com/ontology/crm/banking#KYCProfile> .
+legacy:mandates owl:equivalentClass <https://ecosystemcode.com/ontology/crm/banking#Mandate> .
+
+#################################################################
+# Property mappings
+#################################################################
+
+legacy:kyc_profile_kyc_status rdfs:subPropertyOf <https://ecosystemcode.com/ontology/crm/banking#kycStatus> .
+legacy:client_party_risk_rating rdfs:subPropertyOf <https://ecosystemcode.com/ontology/crm/banking#riskRating> .
+
+#################################################################
+# Relationship mappings
+#################################################################
+
+legacy:banking_relationship_with_client_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/crm/banking#bankingRelationshipWithClient> ;
+    rdfs:domain legacy:banking_relationships .
+
+legacy:client_party_client_has_kyc_profile_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/crm/banking#clientHasKycProfile> ;
+    rdfs:domain legacy:client_parties ; rdfs:range legacy:kyc_profiles .
+
+legacy:mandate_for_corporate_client_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/crm/banking#mandateForCorporateClient> ;
+    rdfs:domain legacy:mandates ; rdfs:range legacy:corporate_clients .
+
+legacy:mandate_held_by_client_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/crm/banking#mandateHeldByClient> ;
+    rdfs:domain legacy:mandates ; rdfs:range legacy:client_parties .

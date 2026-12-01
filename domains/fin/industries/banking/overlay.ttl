@@ -119,3 +119,51 @@
     sh:property [ sh:path :restrictsAccount ; sh:class :DepositAccount ; sh:minCount 1 ] ;
     sh:property [ sh:path :holdStatus ; sh:datatype xsd:string ; sh:minCount 1 ;
         sh:in ( "placed" "active" "released" "expired" ) ] .
+
+#################################################################
+# Value-type shapes for overlay classes (sh:datatype / sh:class from rdfs:range).
+# No sh:minCount: these add no required fields to published concepts.
+#################################################################
+
+:AMLAlertShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/fin/banking#AMLAlert> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/fin/banking#aMLAlertName> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] .
+
+:BeneficiaryShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/fin/banking#Beneficiary> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/fin/banking#beneficiaryParty> ; sh:class <https://ecosystemcode.com/ontology/industry/banking#Party> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/fin/banking#beneficiaryReference> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] .
+
+:ClearingInstructionShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/fin/banking#ClearingInstruction> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/fin/banking#clearsPayment> ; sh:class <https://ecosystemcode.com/ontology/fin/banking#PaymentOrder> ] .
+
+:InterestAccrualShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/fin/banking#InterestAccrual> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/fin/banking#accrualAmount> ; sh:datatype <http://www.w3.org/2001/XMLSchema#decimal> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/fin/banking#accrualDate> ; sh:datatype <http://www.w3.org/2001/XMLSchema#date> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/fin/banking#accruesForAccount> ; sh:class <https://ecosystemcode.com/ontology/fin/banking#DepositAccount> ] .
+
+:PaymentAuthorisationShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/fin/banking#PaymentAuthorisation> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/fin/banking#authorisationStatus> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/fin/banking#authorisesPayment> ; sh:class <https://ecosystemcode.com/ontology/fin/banking#PaymentOrder> ] .
+
+:PaymentRailInstructionShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/fin/banking#PaymentRailInstruction> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/fin/banking#paymentRailInstructionName> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/fin/banking#relatedToWalletLedgerEntry> ; sh:class <https://ecosystemcode.com/ontology/fin/banking#WalletLedgerEntry> ] .
+
+:PaymentReturnShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/fin/banking#PaymentReturn> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/fin/banking#returnReason> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/fin/banking#reversesPayment> ; sh:class <https://ecosystemcode.com/ontology/fin/banking#PaymentOrder> ] .
+
+:SettlementRecordShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/fin/banking#SettlementRecord> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/fin/banking#settlementReference> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/fin/banking#settlesPayment> ; sh:class <https://ecosystemcode.com/ontology/fin/banking#PaymentOrder> ] .
+
+:WalletLedgerEntryShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/fin/banking#WalletLedgerEntry> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/fin/banking#walletLedgerEntryName> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] .

@@ -62,3 +62,17 @@
 :RetailLoanAccountShape a sh:NodeShape ;
     sh:targetClass :RetailLoanAccount ;
     sh:property [ sh:path :accountUnderAgreement ; sh:class bank:FinancialProductAgreement ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+#################################################################
+# Value-type shapes for overlay classes (sh:datatype / sh:class from rdfs:range).
+# No sh:minCount: these add no required fields to published concepts.
+#################################################################
+
+:ArrearsReferralShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/lns/banking#ArrearsReferral> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/lns/banking#referralReason> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/lns/banking#refersLoan> ; sh:class <https://ecosystemcode.com/ontology/lns/banking#RetailLoanAccount> ] .
+
+:HardshipArrangementShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/lns/banking#HardshipArrangement> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/lns/banking#modifiesRetailLoan> ; sh:class <https://ecosystemcode.com/ontology/lns/banking#RetailLoanAccount> ] .

@@ -1,0 +1,35 @@
+# Generic structured-source mapping for LNS/BANKING
+# Replace the example legacy namespace with the source-system namespace.
+# One table per class, one column per datatype property, and one foreign-key
+# column per object property, named after the owning table.
+
+@prefix legacy: <https://example.com/legacy/lns/banking#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+#################################################################
+# Class mappings
+#################################################################
+
+legacy:arrears_referrals owl:equivalentClass <https://ecosystemcode.com/ontology/lns/banking#ArrearsReferral> .
+legacy:hardship_arrangements owl:equivalentClass <https://ecosystemcode.com/ontology/lns/banking#HardshipArrangement> .
+legacy:retail_loan_accounts owl:equivalentClass <https://ecosystemcode.com/ontology/lns/banking#RetailLoanAccount> .
+
+#################################################################
+# Property mappings
+#################################################################
+
+legacy:arrears_referral_reason rdfs:subPropertyOf <https://ecosystemcode.com/ontology/lns/banking#referralReason> .
+
+#################################################################
+# Relationship mappings
+#################################################################
+
+legacy:retail_loan_account_under_agreement_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/lns/banking#accountUnderAgreement> ;
+    rdfs:domain legacy:retail_loan_accounts .
+
+legacy:hardship_arrangement_modifies_retail_loan_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/lns/banking#modifiesRetailLoan> ;
+    rdfs:domain legacy:hardship_arrangements ; rdfs:range legacy:retail_loan_accounts .
+
+legacy:arrears_referral_refers_loan_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/lns/banking#refersLoan> ;
+    rdfs:domain legacy:arrears_referrals ; rdfs:range legacy:retail_loan_accounts .

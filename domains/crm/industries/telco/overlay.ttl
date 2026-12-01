@@ -477,3 +477,90 @@
     sh:targetClass :RetentionJourney ;
     sh:property [ sh:path :journeyStatus ; sh:datatype xsd:string ; sh:minCount 1 ;
         sh:in ( "triggered" "assessed" "contacted" "offered" "retained" "churned" "suppressed" ) ] .
+
+#################################################################
+# Value-type shapes for overlay classes (sh:datatype / sh:class from rdfs:range).
+# No sh:minCount: these add no required fields to published concepts.
+#################################################################
+
+:AuthorisedContactShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/crm/telco#AuthorisedContact> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#authorityEnd> ; sh:datatype <http://www.w3.org/2001/XMLSchema#date> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#authorityStart> ; sh:datatype <http://www.w3.org/2001/XMLSchema#date> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#authorityType> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] .
+
+:BalanceEnquiryShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/crm/telco#BalanceEnquiry> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#concernsChargingAccount> ; sh:class <https://ecosystemcode.com/ontology/chg#ChargingAccount> ] .
+
+:BillingAccountReferenceShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/crm/telco#BillingAccountReference> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#referencesBillingAccount> ; sh:class <https://ecosystemcode.com/ontology/bil#BillingAccount> ] .
+
+:BillingEnquiryShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/crm/telco#BillingEnquiry> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#concernsInvoice> ; sh:class <https://ecosystemcode.com/ontology/bil#Invoice> ] .
+
+:ChargingAccountReferenceShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/crm/telco#ChargingAccountReference> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#referencesChargingAccount> ; sh:class <https://ecosystemcode.com/ontology/chg#ChargingAccount> ] .
+
+:ContractRenewalJourneyShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/crm/telco#ContractRenewalJourney> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#journeyStatus> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] .
+
+:DeviceShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/crm/telco#Device> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#deviceIdentifier> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#deviceModel> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#deviceType> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#eligibilityDate> ; sh:datatype <http://www.w3.org/2001/XMLSchema#date> ] .
+
+:EnterpriseRelationshipShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/crm/telco#EnterpriseRelationship> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#hasServiceSite> ; sh:class <https://ecosystemcode.com/ontology/crm/telco#ServiceSite> ] .
+
+:FraudOrRiskReferralShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/crm/telco#FraudOrRiskReferral> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#refersInvestigation> ; sh:class <https://ecosystemcode.com/ontology/raf#Investigation> ] .
+
+:InteractionOutcomeShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/crm/telco#InteractionOutcome> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#outcomeAt> ; sh:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#outcomeType> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#outcomeValue> ; sh:datatype <http://www.w3.org/2001/XMLSchema#decimal> ] .
+
+:NetworkExperienceCaseShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/crm/telco#NetworkExperienceCase> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#concernsAssuranceCase> ; sh:class <https://ecosystemcode.com/ontology/sam#AssuranceCase> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#concernsCustomerImpact> ; sh:class <https://ecosystemcode.com/ontology/sam#CustomerImpact> ] .
+
+:PartnerRelationshipShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/crm/telco#PartnerRelationship> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#representsPartner> ; sh:class <https://ecosystemcode.com/ontology/prm#Partner> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#representsWholesalePartner> ; sh:class <https://ecosystemcode.com/ontology/wsp#WholesalePartner> ] .
+
+:ProvisioningEnquiryShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/crm/telco#ProvisioningEnquiry> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#concernsFalloutCase> ; sh:class <https://ecosystemcode.com/ontology/prv#FalloutCase> ] .
+
+:RatePlanShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/crm/telco#RatePlan> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#commitmentMonths> ; sh:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#planCode> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#planName> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#recurringFee> ; sh:datatype <http://www.w3.org/2001/XMLSchema#decimal> ] .
+
+:ServiceEnquiryShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/crm/telco#ServiceEnquiry> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#concernsServiceInstance> ; sh:class <https://ecosystemcode.com/ontology/siv#ServiceInstance> ] .
+
+:ServiceSiteShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/crm/telco#ServiceSite> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#siteName> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#siteReference> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] .
+
+:UpgradeJourneyShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/crm/telco#UpgradeJourney> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#journeyStatus> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/telco#upgradeReason> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] .

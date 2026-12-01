@@ -77,3 +77,21 @@
 :RegulatedDocumentShape a sh:NodeShape ;
     sh:targetClass :RegulatedDocument ;
     sh:property [ sh:path :documentReference ; sh:datatype xsd:string ; sh:minCount 1 ] .
+
+#################################################################
+# Value-type shapes for overlay classes (sh:datatype / sh:class from rdfs:range).
+# No sh:minCount: these add no required fields to published concepts.
+#################################################################
+
+:CustomerStatementShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/cms/banking#CustomerStatement> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/cms/banking#statementForAccount> ; sh:class <https://ecosystemcode.com/ontology/industry/banking#FinancialAccount> ] .
+
+:KYCArtifactShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/cms/banking#KYCArtifact> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/cms/banking#kycArtifactForParty> ; sh:class <https://ecosystemcode.com/ontology/industry/banking#Party> ] .
+
+:LegalHoldShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/cms/banking#LegalHold> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/cms/banking#holdReference> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/cms/banking#legalHoldPreserves> ; sh:class <https://ecosystemcode.com/ontology/cms/banking#RegulatedDocument> ] .
