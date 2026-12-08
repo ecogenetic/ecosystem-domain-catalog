@@ -32,6 +32,22 @@ SH_OR = re.compile(r"sh:or\s*\(")
 SH_IN = re.compile(r"sh:in\s*\(([^)]*)\)")
 VERSION_DIR = re.compile(r"(?i)(?:VERSION|@version)\s+\"([^\"]+)\"")
 
+# None until first use, then the parser callable or the ImportError that blocked it.
+_RDF_PARSER: object = "unset"
+
+
+def _rdf_parser():
+    """Return parse_rdf_graph, or the ImportError when rdflib is not installed."""
+    global _RDF_PARSER
+    if _RDF_PARSER == "unset":
+        try:
+            from agents.shared.rdf_parse import parse_rdf_graph
+
+            _RDF_PARSER = parse_rdf_graph
+        except ImportError as exc:
+            _RDF_PARSER = exc
+    return _RDF_PARSER
+
 
 def _load(path: Path) -> str:
     return path.read_text(encoding="utf-8") if path.is_file() else ""
@@ -127,21 +143,24 @@ def validate_file(ontology_text: str, shapes_text: str = "", source: str = "file
     if SH_IN.search(shapes):
         features.append({"ruleId": "SHACL-005", "detail": "sh:in"})
 
-    # Try parse with oxigraph/rdflib when available
-    try:
-        from agents.shared.rdf_parse import parse_rdf_graph
-
-        g = parse_rdf_graph(data=ontology_text)
-        features.append({"ruleId": "SYN-010", "detail": f"triples={len(g) if g is not None else 0}"})
-    except Exception as exc:
-        issues.append(
-            {
-                "ruleId": "SYN-002",
-                "aspect": "syntax",
-                "severity": "error",
-                "message": f"{source}: parse error: {exc}",
-            }
-        )
+    # Deep Turtle parse when rdflib/pyoxigraph are installed. A missing parser is not
+    # an ontology error — structural checks above still run. A real parse failure is.
+    parser = _rdf_parser()
+    if isinstance(parser, ImportError):
+        features.append({"ruleId": "SYN-010", "detail": f"parser-unavailable: {parser}"})
+    else:
+        try:
+            g = parser(data=ontology_text)
+            features.append({"ruleId": "SYN-010", "detail": f"triples={len(g) if g is not None else 0}"})
+        except Exception as exc:
+            issues.append(
+                {
+                    "ruleId": "SYN-002",
+                    "aspect": "syntax",
+                    "severity": "error",
+                    "message": f"{source}: parse error: {exc}",
+                }
+            )
 
     errors = sum(1 for i in issues if i.get("severity") == "error")
     warnings = sum(1 for i in issues if i.get("severity") == "warning")
@@ -259,10 +278,17 @@ def validate_catalog(root: Path, use_remote: bool = False) -> dict:
         if not core_report.get("ok", False):
             all_ok = False
 
+    parser = _rdf_parser()
+    parser_warning = (
+        f"RDF parser not installed ({parser}); Turtle syntax parse skipped"
+        if isinstance(parser, ImportError)
+        else ""
+    )
     return {
         "ok": all_ok,
         "validationSource": "remote" if use_remote else "local",
         "validationServer": os.environ.get("ONTOLOGY_VALIDATION_SERVER", "http://localhost:3001"),
+        "parserWarning": parser_warning,
         "domains": reports,
     }
 
@@ -284,12 +310,19 @@ def main() -> int:
         if args.json:
             print(json.dumps(result, indent=2))
         else:
+            warning = result.get("parserWarning") or ""
+            if warning:
+                print(f"  note: {warning}")
             errors = 0
             for row in result.get("domains", []):
                 rep = row["report"]
                 errs = rep.get("summary", {}).get("errors", 0)
                 status = "PASS" if rep.get("ok") else "FAIL"
                 print(f"  {status}: {row['domainId']} ({errs} error(s))")
+                if status == "FAIL":
+                    for issue in rep.get("issues", []):
+                        if issue.get("severity") == "error":
+                            print(f"    {issue.get('ruleId')}: {issue.get('message')}")
                 errors += errs
             print("OK" if result.get("ok") else f"FAILED ({errors} error(s))")
         return 0 if result.get("ok") else 1
