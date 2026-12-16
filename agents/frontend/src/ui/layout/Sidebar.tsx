@@ -22,7 +22,8 @@ import {
   type NavNode,
 } from './nav';
 
-const ECOSYSTEM_LOGO = 'https://ecosystemcode.com/favicon-48x48.png';
+/** ecosystem.Ai Ontology mark, served from agents/frontend/public. */
+const ECOSYSTEM_LOGO = '/ontology-icon.svg';
 
 const ICONS: Record<NavIcon, typeof BookOpen> = {
   book: BookOpen,
