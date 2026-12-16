@@ -1,18 +1,55 @@
-# mappings/sub/generic-mapping.ttl — Generic data source alignments to canonical domain
+# Generic structured-source mapping for SUB
+# Replace the example legacy namespace with the source-system namespace.
+# One table per class, one column per datatype property, and one foreign-key
+# column per object property, named after the owning table.
 
-@prefix : <https://ecosystemcode.com/ontology/sub#> .
-@prefix legacy: <https://example.com/legacy/data#> .
+@prefix legacy: <https://example.com/legacy/sub#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 
-# === CLASS MAPPINGS ===
-legacy:Entity owl:equivalentClass :CoreEntity .
+#################################################################
+# Class mappings
+#################################################################
 
-# === PROPERTY MAPPINGS ===
-legacy:id rdfs:subPropertyOf :id .
-legacy:name rdfs:subPropertyOf :name .
-legacy:description rdfs:subPropertyOf :description .
-legacy:created_at rdfs:subPropertyOf :createdAt .
-legacy:status rdfs:subPropertyOf :status .
+legacy:customer_accounts owl:equivalentClass <https://ecosystemcode.com/ontology/sub#CustomerAccount> .
+legacy:service_lines owl:equivalentClass <https://ecosystemcode.com/ontology/sub#ServiceLine> .
+legacy:subscriptions owl:equivalentClass <https://ecosystemcode.com/ontology/sub#Subscription> .
+legacy:subscription_changes owl:equivalentClass <https://ecosystemcode.com/ontology/sub#SubscriptionChange> .
+legacy:subscription_plans owl:equivalentClass <https://ecosystemcode.com/ontology/sub#SubscriptionPlan> .
+legacy:suspensions owl:equivalentClass <https://ecosystemcode.com/ontology/sub#Suspension> .
+legacy:terminations owl:equivalentClass <https://ecosystemcode.com/ontology/sub#Termination> .
 
-# === RELATIONSHIP MAPPINGS ===
-legacy:parent_id rdfs:subPropertyOf :parentOf .
-legacy:related_id rdfs:subPropertyOf :relatedTo .
+#################################################################
+# Property mappings
+#################################################################
+
+legacy:customer_account_id rdfs:subPropertyOf <https://ecosystemcode.com/ontology/sub#customerAccountId> .
+legacy:service_line_id rdfs:subPropertyOf <https://ecosystemcode.com/ontology/sub#serviceLineId> .
+legacy:subscription_change_id rdfs:subPropertyOf <https://ecosystemcode.com/ontology/sub#subscriptionChangeId> .
+legacy:subscription_id rdfs:subPropertyOf <https://ecosystemcode.com/ontology/sub#subscriptionId> .
+legacy:subscription_plan_id rdfs:subPropertyOf <https://ecosystemcode.com/ontology/sub#subscriptionPlanId> .
+legacy:subscription_status rdfs:subPropertyOf <https://ecosystemcode.com/ontology/sub#subscriptionStatus> .
+legacy:suspension_id rdfs:subPropertyOf <https://ecosystemcode.com/ontology/sub#suspensionId> .
+legacy:termination_id rdfs:subPropertyOf <https://ecosystemcode.com/ontology/sub#terminationId> .
+
+#################################################################
+# Relationship mappings
+#################################################################
+
+legacy:subscription_activates_service_line_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/sub#activatesServiceLine> ;
+    rdfs:domain legacy:subscriptions ; rdfs:range legacy:service_lines .
+
+legacy:suspension_affects_subscription_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/sub#affectsSubscription> ;
+    rdfs:domain legacy:suspensions ; rdfs:range legacy:subscriptions .
+
+legacy:termination_closes_subscription_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/sub#closesSubscription> ;
+    rdfs:domain legacy:terminations ; rdfs:range legacy:subscriptions .
+
+legacy:customer_account_holds_subscription_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/sub#holdsSubscription> ;
+    rdfs:domain legacy:customer_accounts ; rdfs:range legacy:subscriptions .
+
+legacy:subscription_records_subscription_change_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/sub#recordsSubscriptionChange> ;
+    rdfs:domain legacy:subscriptions ; rdfs:range legacy:subscription_changes .
+
+legacy:subscription_uses_subscription_plan_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/sub#usesSubscriptionPlan> ;
+    rdfs:domain legacy:subscriptions ; rdfs:range legacy:subscription_plans .

@@ -1,0 +1,22 @@
+# Generic structured-source mapping for BIL/TELCO
+# Replace the example legacy namespace with the source-system namespace.
+# One table per class, one column per datatype property, and one foreign-key
+# column per object property, named after the owning table.
+
+@prefix legacy: <https://example.com/legacy/bil/telco#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+#################################################################
+# Class mappings
+#################################################################
+
+legacy:telco_invoices owl:equivalentClass <https://ecosystemcode.com/ontology/bil/telco#TelcoInvoice> .
+legacy:usage_invoice_lines owl:equivalentClass <https://ecosystemcode.com/ontology/bil/telco#UsageInvoiceLine> .
+
+#################################################################
+# Relationship mappings
+#################################################################
+
+legacy:telco_invoice_bills_subscriber_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/bil/telco#billsSubscriber> ;
+    rdfs:domain legacy:telco_invoices .

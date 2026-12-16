@@ -1,0 +1,35 @@
+# Generic structured-source mapping for CARD/BANKING
+# Replace the example legacy namespace with the source-system namespace.
+# One table per class, one column per datatype property, and one foreign-key
+# column per object property, named after the owning table.
+
+@prefix legacy: <https://example.com/legacy/card/banking#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+#################################################################
+# Class mappings
+#################################################################
+
+legacy:retail_credit_cards owl:equivalentClass <https://ecosystemcode.com/ontology/card/banking#RetailCreditCard> .
+legacy:retail_debit_cards owl:equivalentClass <https://ecosystemcode.com/ontology/card/banking#RetailDebitCard> .
+legacy:strong_customer_authentication_decisions owl:equivalentClass <https://ecosystemcode.com/ontology/card/banking#StrongCustomerAuthenticationDecision> .
+
+#################################################################
+# Property mappings
+#################################################################
+
+legacy:strong_customer_authentication_decision_sca_result rdfs:subPropertyOf <https://ecosystemcode.com/ontology/card/banking#scaResult> .
+
+#################################################################
+# Relationship mappings
+#################################################################
+
+legacy:strong_customer_authentication_decision_applies_to_authorization_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/card/banking#appliesToAuthorization> ;
+    rdfs:domain legacy:strong_customer_authentication_decisions .
+
+legacy:retail_credit_card_issued_under_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/card/banking#issuedUnder> ;
+    rdfs:domain legacy:retail_credit_cards .
+
+legacy:retail_debit_card_operates_against_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/card/banking#operatesAgainst> ;
+    rdfs:domain legacy:retail_debit_cards .

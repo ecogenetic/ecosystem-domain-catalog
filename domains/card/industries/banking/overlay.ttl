@@ -64,3 +64,16 @@
     sh:property [ sh:path :appliesToAuthorization ; sh:class base:CardAuthorization ; sh:minCount 1 ] ;
     sh:property [ sh:path :scaResult ; sh:datatype xsd:string ; sh:minCount 1 ;
         sh:in ( "not_required" "satisfied" "failed" "exempted" ) ] .
+
+#################################################################
+# Value-type shapes for overlay classes (sh:datatype / sh:class from rdfs:range).
+# No sh:minCount: these add no required fields to published concepts.
+#################################################################
+
+:RetailCreditCardShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/card/banking#RetailCreditCard> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/card/banking#issuedUnder> ; sh:class <https://ecosystemcode.com/ontology/industry/banking#FinancialProductAgreement> ] .
+
+:RetailDebitCardShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/card/banking#RetailDebitCard> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/card/banking#operatesAgainst> ; sh:class <https://ecosystemcode.com/ontology/industry/banking#FinancialAccount> ] .

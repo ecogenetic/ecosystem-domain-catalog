@@ -55,3 +55,16 @@
 :LiquidityStressScenarioShape a sh:NodeShape ;
     sh:targetClass :LiquidityStressScenario ;
     sh:property [ sh:path :scenarioName ; sh:datatype xsd:string ; sh:minCount 1 ] .
+
+#################################################################
+# Value-type shapes for overlay classes (sh:datatype / sh:class from rdfs:range).
+# No sh:minCount: these add no required fields to published concepts.
+#################################################################
+
+:DepositFundingSourceShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/tre/banking#DepositFundingSource> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/tre/banking#derivedFromAccount> ; sh:class <https://ecosystemcode.com/ontology/industry/banking#FinancialAccount> ] .
+
+:RegulatoryLiquidityBufferShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/tre/banking#RegulatoryLiquidityBuffer> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/tre/banking#reportedUnderScenario> ; sh:class <https://ecosystemcode.com/ontology/tre/banking#LiquidityStressScenario> ] .

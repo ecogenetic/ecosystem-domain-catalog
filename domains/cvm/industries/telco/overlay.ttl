@@ -165,3 +165,18 @@
         sh:datatype xsd:decimal ;
         sh:minCount 1 ;
     ] .
+
+#################################################################
+# Value-type shapes for overlay classes (sh:datatype / sh:class from rdfs:range).
+# No sh:minCount: these add no required fields to published concepts.
+#################################################################
+
+:ARPUBandShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/cvm/telco#ARPUBand> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/cvm/telco#arpuBandName> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/cvm/telco#arpuCeiling> ; sh:datatype <http://www.w3.org/2001/XMLSchema#decimal> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/cvm/telco#arpuFloor> ; sh:datatype <http://www.w3.org/2001/XMLSchema#decimal> ] .
+
+:UsageRecordShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/cvm/telco#UsageRecord> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/cvm/telco#usageOfSubscriber> ; sh:class <https://ecosystemcode.com/ontology/cvm/telco#Subscriber> ] .

@@ -175,3 +175,19 @@
         sh:minCount 1 ;
         sh:in ( "passed" "failed" "referred" ) ;
     ] .
+
+#################################################################
+# Value-type shapes for overlay classes (sh:datatype / sh:class from rdfs:range).
+# No sh:minCount: these add no required fields to published concepts.
+#################################################################
+
+:AttritionSignalShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/cvm/banking#AttritionSignal> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/cvm/banking#detectedOnRelationship> ; sh:class <https://ecosystemcode.com/ontology/cvm/banking#ClientRelationship> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/cvm/banking#signalSeverity> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] .
+
+:ProductHoldingShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/cvm/banking#ProductHolding> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/cvm/banking#heldByClient> ; sh:class <https://ecosystemcode.com/ontology/cvm/banking#ClientRelationship> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/cvm/banking#holdingBalance> ; sh:datatype <http://www.w3.org/2001/XMLSchema#decimal> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/cvm/banking#holdingType> ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ] .

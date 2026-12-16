@@ -1,0 +1,38 @@
+# Generic structured-source mapping for CMS/BANKING
+# Replace the example legacy namespace with the source-system namespace.
+# One table per class, one column per datatype property, and one foreign-key
+# column per object property, named after the owning table.
+
+@prefix legacy: <https://example.com/legacy/cms/banking#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+#################################################################
+# Class mappings
+#################################################################
+
+legacy:customer_statements owl:equivalentClass <https://ecosystemcode.com/ontology/cms/banking#CustomerStatement> .
+legacy:kyc_artifacts owl:equivalentClass <https://ecosystemcode.com/ontology/cms/banking#KYCArtifact> .
+legacy:legal_holds owl:equivalentClass <https://ecosystemcode.com/ontology/cms/banking#LegalHold> .
+legacy:regulated_documents owl:equivalentClass <https://ecosystemcode.com/ontology/cms/banking#RegulatedDocument> .
+
+#################################################################
+# Property mappings
+#################################################################
+
+legacy:regulated_document_reference rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cms/banking#documentReference> .
+legacy:legal_hold_reference rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cms/banking#holdReference> .
+legacy:regulated_document_retention_until rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cms/banking#retentionUntil> .
+
+#################################################################
+# Relationship mappings
+#################################################################
+
+legacy:kyc_artifact_for_party_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cms/banking#kycArtifactForParty> ;
+    rdfs:domain legacy:kyc_artifacts .
+
+legacy:legal_hold_preserves_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cms/banking#legalHoldPreserves> ;
+    rdfs:domain legacy:legal_holds ; rdfs:range legacy:regulated_documents .
+
+legacy:customer_statement_for_account_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cms/banking#statementForAccount> ;
+    rdfs:domain legacy:customer_statements .

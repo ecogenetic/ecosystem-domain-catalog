@@ -1,18 +1,59 @@
-# mappings/fin/generic-mapping.ttl — Generic data source alignments to canonical domain
+# Generic structured-source mapping for FIN
+# Replace the example legacy namespace with the source-system namespace.
+# One table per class, one column per datatype property, and one foreign-key
+# column per object property, named after the owning table.
 
-@prefix : <https://ecosystemcode.com/ontology/fin#> .
-@prefix legacy: <https://example.com/legacy/data#> .
+@prefix legacy: <https://example.com/legacy/fin#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 
-# === CLASS MAPPINGS ===
-legacy:Entity owl:equivalentClass :CoreEntity .
+#################################################################
+# Class mappings
+#################################################################
 
-# === PROPERTY MAPPINGS ===
-legacy:id rdfs:subPropertyOf :id .
-legacy:name rdfs:subPropertyOf :name .
-legacy:description rdfs:subPropertyOf :description .
-legacy:created_at rdfs:subPropertyOf :createdAt .
-legacy:status rdfs:subPropertyOf :status .
+legacy:accounts owl:equivalentClass <https://ecosystemcode.com/ontology/fin#Account> .
+legacy:audit_logs owl:equivalentClass <https://ecosystemcode.com/ontology/fin#AuditLog> .
+legacy:currencies owl:equivalentClass <https://ecosystemcode.com/ontology/fin#Currency> .
+legacy:ledgers owl:equivalentClass <https://ecosystemcode.com/ontology/fin#Ledger> .
+legacy:reconciliations owl:equivalentClass <https://ecosystemcode.com/ontology/fin#Reconciliation> .
+legacy:transactions owl:equivalentClass <https://ecosystemcode.com/ontology/fin#Transaction> .
 
-# === RELATIONSHIP MAPPINGS ===
-legacy:parent_id rdfs:subPropertyOf :parentOf .
-legacy:related_id rdfs:subPropertyOf :relatedTo .
+#################################################################
+# Property mappings
+#################################################################
+
+legacy:account_holder rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin#accountHolder> .
+legacy:account_number rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin#accountNumber> .
+legacy:audit_log_actor rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin#actor> .
+legacy:transaction_amount rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin#amount> .
+legacy:account_balance rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin#balance> .
+legacy:currency_code rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin#currencyCode> .
+legacy:currency_name rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin#currencyName> .
+legacy:audit_log_event_detail rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin#eventDetail> .
+legacy:transaction_initiated_at rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin#initiatedAt> .
+legacy:ledger_name rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin#ledgerName> .
+legacy:ledger_type rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin#ledgerType> .
+legacy:audit_log_logged_at rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin#loggedAt> .
+legacy:reconciliation_reconciled_at rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin#reconciledAt> .
+legacy:transaction_reference rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin#transactionReference> .
+legacy:transaction_status rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin#transactionStatus> .
+legacy:reconciliation_variance rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin#variance> .
+
+#################################################################
+# Relationship mappings
+#################################################################
+
+legacy:reconciliation_balances_ledger_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin#balancesLedger> ;
+    rdfs:domain legacy:reconciliations ; rdfs:range legacy:ledgers .
+
+legacy:ledger_denominated_in_currency_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin#denominatedInCurrency> ;
+    rdfs:domain legacy:ledgers ; rdfs:range legacy:currencies .
+
+legacy:account_holds_transaction_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin#holdsTransaction> ;
+    rdfs:domain legacy:accounts ; rdfs:range legacy:transactions .
+
+legacy:transaction_posted_to_ledger_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin#postedToLedger> ;
+    rdfs:domain legacy:transactions ; rdfs:range legacy:ledgers .
+
+legacy:audit_log_records_transaction_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/fin#recordsTransaction> ;
+    rdfs:domain legacy:audit_logs ; rdfs:range legacy:transactions .

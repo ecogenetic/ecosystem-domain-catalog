@@ -1,0 +1,50 @@
+# Generic structured-source mapping for CVM/TELCO
+# Replace the example legacy namespace with the source-system namespace.
+# One table per class, one column per datatype property, and one foreign-key
+# column per object property, named after the owning table.
+
+@prefix legacy: <https://example.com/legacy/cvm/telco#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+#################################################################
+# Class mappings
+#################################################################
+
+legacy:arpu_bands owl:equivalentClass <https://ecosystemcode.com/ontology/cvm/telco#ARPUBand> .
+legacy:bundles owl:equivalentClass <https://ecosystemcode.com/ontology/cvm/telco#Bundle> .
+legacy:rate_plans owl:equivalentClass <https://ecosystemcode.com/ontology/cvm/telco#RatePlan> .
+legacy:subscribers owl:equivalentClass <https://ecosystemcode.com/ontology/cvm/telco#Subscriber> .
+legacy:usage_records owl:equivalentClass <https://ecosystemcode.com/ontology/cvm/telco#UsageRecord> .
+
+#################################################################
+# Property mappings
+#################################################################
+
+legacy:arpu_band_name rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/telco#arpuBandName> .
+legacy:arpu_band_arpu_ceiling rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/telco#arpuCeiling> .
+legacy:arpu_band_arpu_floor rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/telco#arpuFloor> .
+legacy:bundle_price rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/telco#bundlePrice> .
+legacy:bundle_data_allowance_mb rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/telco#dataAllowanceMb> .
+legacy:subscriber_days_since_last_recharge rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/telco#daysSinceLastRecharge> .
+legacy:subscriber_msisdn rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/telco#msisdn> .
+legacy:subscriber_payment_type rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/telco#paymentType> .
+
+#################################################################
+# Relationship mappings
+#################################################################
+
+legacy:subscriber_belongs_to_customer_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/telco#belongsToCustomer> ;
+    rdfs:domain legacy:subscribers .
+
+legacy:subscriber_classified_in_arpu_band_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/telco#classifiedInArpuBand> ;
+    rdfs:domain legacy:subscribers ; rdfs:range legacy:arpu_bands .
+
+legacy:subscriber_currently_on_rate_plan_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/telco#currentlyOnRatePlan> ;
+    rdfs:domain legacy:subscribers ; rdfs:range legacy:rate_plans .
+
+legacy:bundle_sold_with_rate_plan_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/telco#soldWithRatePlan> ;
+    rdfs:domain legacy:bundles ; rdfs:range legacy:rate_plans .
+
+legacy:usage_record_usage_of_subscriber_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/cvm/telco#usageOfSubscriber> ;
+    rdfs:domain legacy:usage_records ; rdfs:range legacy:subscribers .

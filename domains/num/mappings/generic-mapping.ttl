@@ -1,18 +1,57 @@
-# mappings/num/generic-mapping.ttl — Generic data source alignments to canonical domain
+# Generic structured-source mapping for NUM
+# Replace the example legacy namespace with the source-system namespace.
+# One table per class, one column per datatype property, and one foreign-key
+# column per object property, named after the owning table.
 
-@prefix : <https://ecosystemcode.com/ontology/num#> .
-@prefix legacy: <https://example.com/legacy/data#> .
+@prefix legacy: <https://example.com/legacy/num#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 
-# === CLASS MAPPINGS ===
-legacy:Entity owl:equivalentClass :CoreEntity .
+#################################################################
+# Class mappings
+#################################################################
 
-# === PROPERTY MAPPINGS ===
-legacy:id rdfs:subPropertyOf :id .
-legacy:name rdfs:subPropertyOf :name .
-legacy:description rdfs:subPropertyOf :description .
-legacy:created_at rdfs:subPropertyOf :createdAt .
-legacy:status rdfs:subPropertyOf :status .
+legacy:esim_profiles owl:equivalentClass <https://ecosystemcode.com/ontology/num#ESIMProfile> .
+legacy:identifier_assignments owl:equivalentClass <https://ecosystemcode.com/ontology/num#IdentifierAssignment> .
+legacy:mobile_numbers owl:equivalentClass <https://ecosystemcode.com/ontology/num#MobileNumber> .
+legacy:number_pools owl:equivalentClass <https://ecosystemcode.com/ontology/num#NumberPool> .
+legacy:physical_sims owl:equivalentClass <https://ecosystemcode.com/ontology/num#PhysicalSIM> .
+legacy:porting_events owl:equivalentClass <https://ecosystemcode.com/ontology/num#PortingEvent> .
+legacy:porting_requests owl:equivalentClass <https://ecosystemcode.com/ontology/num#PortingRequest> .
+legacy:sim_profiles owl:equivalentClass <https://ecosystemcode.com/ontology/num#SIMProfile> .
 
-# === RELATIONSHIP MAPPINGS ===
-legacy:parent_id rdfs:subPropertyOf :parentOf .
-legacy:related_id rdfs:subPropertyOf :relatedTo .
+#################################################################
+# Property mappings
+#################################################################
+
+legacy:esim_profile_e_sim_profile_id rdfs:subPropertyOf <https://ecosystemcode.com/ontology/num#eSIMProfileId> .
+legacy:identifier_assignment_id rdfs:subPropertyOf <https://ecosystemcode.com/ontology/num#identifierAssignmentId> .
+legacy:mobile_number_id rdfs:subPropertyOf <https://ecosystemcode.com/ontology/num#mobileNumberId> .
+legacy:number_pool_id rdfs:subPropertyOf <https://ecosystemcode.com/ontology/num#numberPoolId> .
+legacy:physical_sim_id rdfs:subPropertyOf <https://ecosystemcode.com/ontology/num#physicalSIMId> .
+legacy:porting_event_id rdfs:subPropertyOf <https://ecosystemcode.com/ontology/num#portingEventId> .
+legacy:porting_request_id rdfs:subPropertyOf <https://ecosystemcode.com/ontology/num#portingRequestId> .
+legacy:porting_request_status rdfs:subPropertyOf <https://ecosystemcode.com/ontology/num#portingRequestStatus> .
+legacy:sim_profile_s_im_profile_id rdfs:subPropertyOf <https://ecosystemcode.com/ontology/num#sIMProfileId> .
+
+#################################################################
+# Relationship mappings
+#################################################################
+
+legacy:identifier_assignment_assigns_mobile_number_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/num#assignsMobileNumber> ;
+    rdfs:domain legacy:identifier_assignments ; rdfs:range legacy:mobile_numbers .
+
+legacy:identifier_assignment_assigns_sim_profile_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/num#assignsSIMProfile> ;
+    rdfs:domain legacy:identifier_assignments ; rdfs:range legacy:sim_profiles .
+
+legacy:physical_sim_carries_sim_profile_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/num#carriesSIMProfile> ;
+    rdfs:domain legacy:physical_sims ; rdfs:range legacy:sim_profiles .
+
+legacy:number_pool_contains_mobile_number_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/num#containsMobileNumber> ;
+    rdfs:domain legacy:number_pools ; rdfs:range legacy:mobile_numbers .
+
+legacy:porting_request_produces_porting_event_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/num#producesPortingEvent> ;
+    rdfs:domain legacy:porting_requests ; rdfs:range legacy:porting_events .
+
+legacy:porting_request_transfers_mobile_number_ref rdfs:subPropertyOf <https://ecosystemcode.com/ontology/num#transfersMobileNumber> ;
+    rdfs:domain legacy:porting_requests ; rdfs:range legacy:mobile_numbers .

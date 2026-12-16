@@ -110,3 +110,13 @@
         sh:minCount 1 ;
         sh:maxCount 1 ;
     ] .
+
+#################################################################
+# Value-type shapes for overlay classes (sh:datatype / sh:class from rdfs:range).
+# No sh:minCount: these add no required fields to published concepts.
+#################################################################
+
+:MandateShape a sh:NodeShape ;
+    sh:targetClass <https://ecosystemcode.com/ontology/crm/banking#Mandate> ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/banking#mandateForCorporateClient> ; sh:class <https://ecosystemcode.com/ontology/crm/banking#CorporateClient> ] ;
+    sh:property [ sh:path <https://ecosystemcode.com/ontology/crm/banking#mandateHeldByClient> ; sh:class <https://ecosystemcode.com/ontology/crm/banking#ClientParty> ] .
