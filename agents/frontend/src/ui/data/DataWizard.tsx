@@ -2,6 +2,7 @@ import { ArrowUp, Download, Loader2 } from 'lucide-react';
 import { FormEvent, useEffect, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { dataApi } from '../../adapters/dataApi';
+import { errorText } from '../../adapters/http';
 import {
   DATA_EXAMPLES,
   type MappingHomonym,
@@ -192,8 +193,8 @@ export function DataWizard() {
       navigate('/sources/understand');
       const schema = await dataApi.introspect(res.sourceId);
       setCollections((schema.collections || []).filter((c) => !c.infrastructure));
-    } catch {
-      setError('Could not connect. Check the database, paste DDL, or use sample data.');
+    } catch (err) {
+      setError(errorText(err, 'Could not connect. Check the database, paste DDL, or use sample data.'));
     } finally {
       setBusy(false);
     }
@@ -238,8 +239,8 @@ export function DataWizard() {
       );
       setJoinGraph({ nodes, edges });
       navigate('/sources/map');
-    } catch {
-      setError('Mapping failed. Review the source profile and catalog choices, then try again.');
+    } catch (err) {
+      setError(errorText(err, 'Mapping failed. Review the source profile and catalog choices, then try again.'));
     } finally {
       setBusy(false);
     }
@@ -254,8 +255,8 @@ export function DataWizard() {
     try {
       const res = await dataApi.query(sourceId, q, useLlm);
       setAnswer(res);
-    } catch {
-      setError('The question could not be answered through the mapping.');
+    } catch (err) {
+      setError(errorText(err, 'The question could not be answered through the mapping.'));
     } finally {
       setBusy(false);
     }
@@ -320,8 +321,8 @@ export function DataWizard() {
         setReadiness(mapping.readiness || null);
         navigate('/sources/map');
       }
-    } catch {
-      setError('Generation failed. Check domain selection or Turtle syntax.');
+    } catch (err) {
+      setError(errorText(err, 'Generation failed. Check domain selection or Turtle syntax.'));
     } finally {
       setBusy(false);
     }

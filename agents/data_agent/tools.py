@@ -17,6 +17,7 @@ from agents.data_agent.emit_mongo import generate_mongo_schema
 from agents.data_agent.introspect import introspect
 from agents.data_agent.store import PII_EXCLUDE
 from agents.shared.catalog_index import get_index
+from agents.shared.redact import redact_text
 from agents.shared.server import ToolSpec
 
 
@@ -31,7 +32,9 @@ def connect_source(
     try:
         return registry.connect(uri=uri, database=database, source_id=sourceId or source_id, kind=kind, ddl=ddl)
     except ValueError as exc:
-        return {"ok": False, "error": str(exc)}
+        return {"ok": False, "error": redact_text(exc, uri)}
+    except Exception as exc:  # noqa: BLE001 - driver errors can echo the URI
+        return {"ok": False, "error": f"connection failed: {redact_text(exc, uri)}"}
 
 
 def introspect_schema(id: str | None = None, sourceId: str | None = None, sampleSize: int = 20, sample_size: int | None = None) -> dict[str, Any]:
