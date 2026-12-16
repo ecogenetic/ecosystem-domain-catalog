@@ -727,6 +727,13 @@ class CatalogIndex:
         for s, o in g.subject_objects(OWL.equivalentClass):
             self.nx.add_edge(str(s), str(o), rel="equivalentClass")
 
+        if kind in {"overlay", "industry"}:
+            # Overlays carry their SHACL in the same file (AGENTS.md section 8); index it so
+            # overlay classes show their validation rules. Merge so base shapes are kept.
+            overlay_shapes = self._extract_shacl(g)
+            if overlay_shapes:
+                self._apply_shapes_to_docs(overlay_shapes, merge=True)
+
     def _extract_shacl(self, g: Graph) -> dict[str, list[dict[str, Any]]]:
         from rdflib.namespace import Namespace
 
@@ -762,13 +769,21 @@ class CatalogIndex:
                     out.setdefault(t, []).append(constraint)
         return out
 
-    def _apply_shapes_to_docs(self, shapes_by_class: dict[str, list[dict[str, Any]]]) -> None:
+    def _apply_shapes_to_docs(
+        self, shapes_by_class: dict[str, list[dict[str, Any]]], merge: bool = False
+    ) -> None:
         conn = self.connect()
         for class_iri, shapes in shapes_by_class.items():
             row = conn.execute("SELECT extra FROM docs WHERE iri=?", (class_iri,)).fetchone()
             if not row:
                 continue
             extra = json.loads(row["extra"] or "{}")
+            if merge:
+                combined = list(extra.get("shapes") or [])
+                for constraint in shapes:
+                    if constraint not in combined:
+                        combined.append(constraint)
+                shapes = combined
             extra["shapes"] = shapes
             enums: list[str] = []
             for s in shapes:
